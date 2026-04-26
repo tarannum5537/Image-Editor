@@ -1,0 +1,65 @@
+:root {
+  /* bg color */
+
+  --bg-primary-color: #0f0f0f;
+  --bg-secondary-color: #161616;
+  --bg-tertiary-color: #1a1a1a;
+  --bg-btn-color: #d1d1d176;
+  --bg-btn-hover-color: #fdfdfd13;
+  --bg-greenbg-color: #0f2a1a;
+
+  /* text color */
+
+  --text-primary-color: #e2e2e2;
+  --text-secondary-color: #ffffff;
+  --text-tertiary-color: #888888;
+  --text-btn-color: #cccccc;
+  --text-quaternary-color: #555555;
+  --text-redtext-color: #f08080;
+  --text-greentext-color: #67c48c;
+
+  /* font size */
+
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.05rem;
+  --font-size-xl: 1.5rem;
+
+  /* padding */
+
+  --padding-sm: 0.5rem;
+  --padding-md: 1rem;
+  --padding-lg: 1.5rem;
+  --padding-xl: 2rem;
+  --padding-2xl: 3rem;
+
+  /* margin */
+  --margin-sm: 0.5rem;
+  --margin-md: 1rem;
+  --margin-lg: 1.5rem;
+  --margin-xl: 2rem;
+  --margin-2xl: 3rem;
+
+  /* gutter */
+  --gutter-sm: 0.5rem;
+  --gutter-md: 1rem;
+  --gutter-lg: 1.5rem;
+  --gutter-xl: 2rem;
+  --gutter-2xl: 3rem;
+  --gutter-3xl: 5rem;
+
+  --bg-app: #1a1a1a;
+  --bg-card: #2a2a2a;
+  --bg-card-hover: #323232;
+  --border-card: #3a3a3a;
+  --border-active: #4caf72;
+  --text-label: #c0c0c0;
+  --text-active: #4caf72;
+  --text-section: #888888;
+
+  --radius-card: 14px;
+  --radius-thumb: 10px;
+  --gap: 12px;
+
+
+}

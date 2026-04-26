@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+
+      <!-- Navbar hereeee -->
+      <div class="nav">
+        <div class="logo">
+          <h1>Lumina-Image Editor</h1>
+        </div>
+        <div class="nav-items">
+          <label for="upload-btn" class="btn">
+            Choose image
+            <input type="file" id="upload-btn" accept="image/*" hidden />
+          </label>
+
+          <button class="reset-btn">Reset</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </div>
+<!--  -->
+
+
+
+      <section>
+        <div class="canvas">
+          <div class="main">
+            <label for="upload-canva" class="upload">
+              <div class="img">
+                <img src="/upload.png" alt="Upload Image" />
+              </div>
+              <h4>Click to upload</h4>
+              <input type="file" class="upload-canva" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <canvas id="MainCanvas"></canvas>
+        </div>
+
+        <!-- Side bar hereee -->
+
+        <div class="sidebar">
+         
+            <div class="filters">
+          
+              <div class="filter1">
+                    <h4>LIGHT & COLOR</h4>
+                <div class="green">
+                
+                <h3>Brightness</h3>
+             <input type="range" value="100" id="brightness" unit="%" name="brightness" min="0" max="200"  />
+            
+              </div>
+              <div class="orange">
+                
+                <h3>Contrast</h3>
+             <input type="range" value="100" id="contrast" name="contrast" min="0" max="200"  />
+            
+              </div>
+
+              <div class="green">
+                
+                <h3>Saturation</h3>
+             <input type="range" value="100" id="saturation" name="saturation" min="0" max="200"  />
+            
+              </div>
+
+              <div class="blue">
+      
+                <h3>Hue rotation</h3>
+             <input type="range" value="0" id="hue" name="hue" min="0" max="360"  />
+            
+              </div>
+
+
+              
+              </div>
+
+              <div  class="filter2">
+                   <h4>EFFECT</h4>
+                <div class="blue">
+                
+                <h3>Blur</h3>
+             <input type="range" value="0" id="blur" name="blur" min="0" max="20"  />
+            
+              </div>
+              <div class="grey">
+                
+                <h3>Grayscale</h3>
+             <input type="range" value="0" id="grayscale" name="grayscale" min="0" max="100"  />
+            
+              </div>
+
+              <div class="orange">
+                
+                <h3>Sepia</h3>
+             <input type="range" value="0" id="sepia" name="sepia" min="0" max="100"  />
+            
+              </div>
+
+              <div class="green">
+      
+                <h3>Opacity</h3>
+             <input type="range" value="100" id="opacity" name="opacity" min="0" max="100"  />
+            
+              </div>
+
+
+              
+              </div>
+          
+            
+  <div class="panel">
+
+    <div class="sec">Presets</div>
+
+    <div class="grid">
+
+      <button class="card" onclick="sel(this)" data-preset="drama">
+    <div class="thumb drama"></div>
+    <div class="lbl">Drama</div>
+  </button>
+
+  <button class="card" onclick="sel(this)" data-preset="soft">
+    <div class="thumb soft"></div>
+    <div class="lbl">Soft Glow</div>
+  </button>
+
+  <button class="card" onclick="sel(this)" data-preset="faded">
+    <div class="thumb faded"></div>
+    <div class="lbl">Faded</div>
+  </button>
+
+  <button class="card" onclick="sel(this)" data-preset="noir">
+    <div class="thumb noir"></div>
+    <div class="lbl">Noir</div>
+  </button>
+
+  <button class="card" onclick="sel(this)" data-preset="golden">
+    <div class="thumb golden"></div>
+    <div class="lbl">Golden</div>
+  </button>
+
+  <button class="card" onclick="sel(this)" data-preset="arctic">
+    <div class="thumb arctic"></div>
+    <div class="lbl">Arctic</div>
+  </button>
+
+
+    </div>
+  </div>
+            </div>
+          
+        </div>
+
+        <!--  -->
+      </section>
+    </main>
+
+   
+
+    <script src="script.js"></script>
+    
+  </body>
+</html>

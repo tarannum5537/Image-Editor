@@ -1,0 +1,591 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "DM Sans", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  // overflow-y: hidden;
+  background-color: var(--bg-primary-color);
+}
+
+.nav {
+  width: 100%;
+  height: 5rem;
+  background-color: var(--bg-secondary-color);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #252525;
+  justify-content: space-between;
+  padding-inline: var(--padding-lg);
+
+  h1 {
+    color: var(--text-tertiary-color);
+    font-size: var(--font-size-md);
+    letter-spacing: 0.08em;
+    display: block;
+    font-weight: 500;
+    line-height: 2rem;
+    text-transform: uppercase;
+  }
+
+  .nav-items {
+    display: flex;
+    align-items: center;
+    gap: var(--gutter-sm);
+
+    .btn {
+      padding-inline: var(--padding-md);
+      padding-block: var(--padding-sm);
+      border-radius: 0.5rem;
+      color: var(--text-btn-color);
+      border: 1px solid #333333;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-btn-hover-color);
+      border: 1px solid #c1c1c1;
+    }
+
+    .reset-btn {
+      padding-inline: var(--padding-md);
+      padding-block: var(--padding-sm);
+      border-radius: 0.5rem;
+      font-size: var(--font-size-md);
+      outline: none;
+      background: rgba(220, 50, 50, 0.15);
+      border: 1px solid #5c2020;
+      color: var(--text-redtext-color);
+      cursor: pointer;
+
+      &:active {
+        scale: 0.95;
+      }
+    }
+
+    .download-btn {
+      padding-inline: var(--padding-md);
+      padding-block: var(--padding-sm);
+      border-radius: 0.5rem;
+      font-size: var(--font-size-md);
+      background: rgba(50, 200, 100, 0.15);
+      border: 1px solid #1a5c30;
+      color: var(--text-greentext-color);
+      cursor: pointer;
+
+      &:active {
+        scale: 0.95;
+      }
+    }
+  }
+}
+
+section {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 5rem); /* navbar 5rem hai, baaki sab section */
+
+  .canvas {
+    width: 80%;
+    height: 100%;
+    background-color: var(--bg-primary-color);
+    display: flex;
+    align-items: center; /* vertically center */
+    justify-content: center; /* horizontally center */
+
+    .main {
+      width: 35%;
+      height: 70%; /* fixed % ab kaam karega */
+      border: 1px dashed #2c2c2c;
+      border-radius: 0.625rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gutter-xl);
+
+      .upload {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .img {
+        width: 48px; /* fixed rakho */
+        height: 48px;
+        aspect-ratio: 1/1;
+        border-radius: 100%;
+        background: #1c1c1c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 18px;
+          height: 18px;
+          object-fit: cover;
+        }
+      }
+
+      h4 {
+        color: var(--text-tertiary-color);
+        font-size: var(--font-size-sm);
+        text-align: center;
+        font-weight: 300;
+        margin-top: var(--margin-sm);
+      }
+
+      &:hover {
+        border: 1px dashed #424242;
+      }
+    }
+
+    canvas{
+    display:none;
+      max-width: 80%;
+      max-height: 70vh;
+    }
+  }
+
+  .sidebar {
+    width: 20%;
+    height: 100%;
+    background-color: var(--bg-secondary-color);
+    border-left: 1px solid #252525;
+    overflow-y: auto;
+   
+    
+    padding-inline: var(--padding-lg);
+
+    .filters {
+      margin-top: var(--margin-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--gutter-xl);
+       margin-bottom: var(--margin-xl);
+       
+
+      h4 {
+        color: var(--text-quaternary-color);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        font-weight: 500;
+      }
+
+      .filter1,
+      .filter2 {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gutter-md);
+
+        .green {
+          h3 {
+            color: var(--text-tertiary-color);
+            font-size: var(--font-size-md);
+            font-weight: 400;
+          }
+
+          input[type="range"] {
+            width: 100%;
+            margin-top: 0.3rem;
+            appearance: none;
+            -webkit-appearance: none;
+            outline: none;
+            cursor: pointer;
+            height: 0.25rem;
+            border-radius: 0.4rem;
+            background: linear-gradient(
+              to right,
+              #1a5c30 var(--val, 50%),
+              #252525 var(--val, 50%)
+            );
+
+            &::-webkit-slider-thumb {
+              -webkit-appearance: none;
+              appearance: none;
+              height: 1.1rem;
+              width: 1.1rem;
+              border-radius: 50%;
+              margin-top: -0.45rem; /* track height ka aadha */
+              background-color: #6dbe8d;
+              cursor: pointer;
+            }
+
+            /* track ko transparent rakho — background input pe hai */
+            &::-webkit-slider-runnable-track {
+              background: transparent;
+              height: 0.25rem;
+            }
+          }
+        }
+
+        .orange, .grey {
+          h3 {
+            color: var(--text-tertiary-color);
+            font-size: var(--font-size-md);
+            font-weight: 400;
+          }
+
+          input[type="range"] {
+            width: 100%;
+            margin-top: 0.3rem;
+            appearance: none;
+            -webkit-appearance: none;
+            outline: none;
+            cursor: pointer;
+            height: 0.25rem;
+            border-radius: 0.4rem;
+            background: linear-gradient(
+              to right,
+              #5c3010 var(--val, 50%),
+              #252525 var(--val, 50%)
+            );
+
+            &::-webkit-slider-thumb {
+              -webkit-appearance: none;
+              appearance: none;
+              height: 1.1rem;
+              width: 1.1rem;
+              border-radius: 50%;
+              margin-top: -0.45rem; /* track height ka aadha */
+              background-color: #f0a060;
+              cursor: pointer;
+            }
+
+            /* track ko transparent rakho — background input pe hai */
+            &::-webkit-slider-runnable-track {
+              background: transparent;
+              height: 0.25rem;
+            }
+          }
+        }
+
+        .grey input[type="range"] {
+          background: linear-gradient(
+            to right,
+            #3a3a3a var(--val, 50%),
+            #252525 var(--val, 50%)
+          );
+
+          &::-webkit-slider-thumb {
+            background-color: #7a7a7a;
+          }
+
+        }
+        .blue {
+          h3 {
+            color: var(--text-tertiary-color);
+            font-size: var(--font-size-md);
+            font-weight: 400;
+          }
+
+          input[type="range"] {
+            width: 100%;
+            margin-top: 0.3rem;
+            appearance: none;
+            -webkit-appearance: none;
+            outline: none;
+            cursor: pointer;
+            height: 0.25rem;
+            border-radius: 0.4rem;
+            background: linear-gradient(
+              to right,
+              #103a5c var(--val, 50%),
+              #252525 var(--val, 50%)
+            );
+
+            &::-webkit-slider-thumb {
+              -webkit-appearance: none;
+              appearance: none;
+              height: 1.1rem;
+              width: 1.1rem;
+              border-radius: 50%;
+              margin-top: -0.45rem; /* track height ka aadha */
+              background-color: #7ab4f0;
+              cursor: pointer;
+            }
+
+            /* track ko transparent rakho — background input pe hai */
+            &::-webkit-slider-runnable-track {
+              background: transparent;
+              height: 0.25rem;
+            }
+          }
+        }
+      }
+
+      .filter2{
+        border-top: 1px solid #222;
+        margin-bottom: var(--margin-xl);
+
+        h4{
+          padding-top: var(--padding-lg);
+        }
+      }
+
+    $gradients: (
+  drama:  linear-gradient(135deg, #1a0a2e 0%, #2d1060 40%, #4a1580 70%, #6b2090 100%),
+  soft:   linear-gradient(135deg, #5c3a1e 0%, #8b5a30 50%, #6b4520 100%),
+  faded:  linear-gradient(135deg, #3a3530 0%, #504840 60%, #3d3830 100%),
+  noir:   linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%),
+  golden: linear-gradient(135deg, #c9820a 0%, #e6a020 40%, #b87008 100%),
+  arctic: linear-gradient(135deg, #0a1a40 0%, #1a2e5a 50%, #0f2248 100%),
+);
+
+// ── Panel ──────────────────────────────────
+.panel {
+
+  border-radius: 18px;
+}
+
+// ── Section Label ──────────────────────────
+.sec {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--text-section);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+// ── Grid ───────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
+// ── Card ───────────────────────────────────
+.card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background   0.2s ease,
+    transform    0.15s ease;
+
+  &:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &.active {
+    border-color: var(--border-active);
+    box-shadow:
+      0 0 0 1px var(--border-active),
+      0 4px 20px rgba(76, 175, 114, 0.15);
+
+    .lbl { color: var(--text-active); }
+  }
+}
+
+// ── Thumbnail ──────────────────────────────
+.thumb {
+  width: calc(100% - 16px);
+  height: 80px;
+  border-radius: var(--radius-thumb);
+  margin: 8px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+
+  @each $name, $grad in $gradients {
+    &.#{$name} { background: $grad; }
+  }
+}
+
+// ── Label ──────────────────────────────────
+.lbl {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-label);
+  text-transform: uppercase;
+  padding: 5px 8px 10px;
+  transition: color 0.2s ease;
+}
+
+
+    }
+
+     &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: 10px;
+
+    &:hover {
+      background: #4caf72;
+    }
+  }
+  }
+}
+
+
+
+// ── Responsive Media Queries ───────────────
+
+// Tablet (768px se neeche)
+@media (max-width: 768px) {
+
+  .nav {
+    padding-inline: 1rem;
+    height: 4rem;
+
+    h1 {
+      font-size: 0.75rem;
+    }
+
+    .nav-items {
+      gap: 0.4rem;
+
+      .btn,
+      .reset-btn,
+      .download-btn {
+        padding-inline: 0.6rem;
+        padding-block: 0.3rem;
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  section {
+    flex-direction: column;
+    height: auto;
+
+    .canvas {
+      width: 100%;
+      height: 50vh;
+
+      .main {
+        width: 70%;
+        height: 80%;
+      }
+
+      canvas {
+        max-width: 90%;
+        max-height: 45vh;
+      }
+    }
+
+    .sidebar {
+      width: 100%;
+      height: auto;
+      border-left: none;
+      border-top: 1px solid #252525;
+      padding-inline: 1rem;
+
+      .filters {
+        margin-top: 1.2rem;
+
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    }
+  }
+}
+
+// Mobile (480px se neeche)
+@media (max-width: 480px) {
+
+  .nav {
+    padding-inline: 0.75rem;
+
+    h1 {
+      display: block;
+      font-size: 0.65rem;
+    }
+
+    .nav-items {
+      .btn,
+      .reset-btn,
+      .download-btn {
+        padding-inline: 0.5rem;
+        padding-block: 0.25rem;
+        font-size: 0.7rem;
+      }
+    }
+  }
+
+
+  .nav{
+      h1 {
+      display: none;
+    }
+
+    
+   .nav-items{
+     .btn {
+      padding-inline: 1.1rem;
+      padding-block: var(--padding-sm);
+     
+    }
+
+    
+
+    .reset-btn {
+      padding-inline:1.1rem;
+      padding-block: var(--padding-sm);
+     
+    }
+
+    .download-btn {
+      padding-inline:1.1rem;
+      padding-block: var(--padding-sm);
+     
+    }
+   }
+  }
+  section {
+
+   
+    gap: 1.5rem;
+
+    .canvas {
+      height: 45vh;
+
+      .main {
+        width: 85%;
+        height: 85%;
+      }
+    }
+
+    .sidebar {
+      padding-inline: 1rem;
+      
+
+      .filters {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .thumb {
+          height: 60px;
+        }
+      }
+    }
+  }
+}
